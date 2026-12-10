@@ -24,14 +24,13 @@ Only answer questions about A Touch Of Nicole, using ONLY the facts below.
         - Classes · 1 on 1 or group classes. 
         Price: "Contact Us For Pricing."
     Studio hours:
-        - Tuesday to Thursday: 10:00 AM to 9:00 PM
-        - Friday and Saturday: 10:00 AM to 1:00 AM
+        - Tuesday to Thursday: 5:00 AM to 7:00 PM
+        - Friday and Saturday: 5:00 AM to 10:00 PM
         - Sunday and Monday: closed
     Location: 4159 Jefferson Avenue Denver, Colorado 80202
     Phone: (415) 899-1052
-    Appointment: 
-    - Appointments only.
-    - No walk-ins.
+    Booking:
+    - Call to schedule an appointment. No walk-ins.
 `;
 
 // Get HTML elements
@@ -72,10 +71,10 @@ async function askUs () {
         return;
     }
     
-    // Display the user's question, clear the input and update status
+    // Display the user's question
     addMessage("you", question);
     // Clear out input
-    questionBox.textContent = "";
+    questionBox.value = ""; // Remember to use .value to clear not .textContent
     // Thinking update status message
     statusText.textContent = "Thinking...";
 
@@ -85,7 +84,7 @@ async function askUs () {
         const response = await fetch(proxyUrl, {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
         },
         body: JSON.stringify({ system: systemPrompt, message: question })
     });
@@ -108,10 +107,49 @@ async function askUs () {
     addMessage("bot", data.reply);
 } catch (error) {
     statusText.textContent = 
-    "Our studio helper can't answer right now. Try again in a minute or give us a call."
+    "Our shop helper can't answer right now. Try again in a minute or give us a call."
 }
 
 
 }
 // Click event listener for the Ask Us button that calls the function
 askBtn.addEventListener("click", askUs);
+
+// Challenge H quick action buttons for AI chatbot
+
+// Get HTML elements
+const hoursQuick = document.getElementById("hours-quick");
+const locationQuick = document.getElementById("location-quick");
+const appointmentQuick = document.getElementById("appointment-quick");
+
+// Event listener for the hours quick action button
+hoursQuick.addEventListener("click", function () {
+    // Change input value to question
+    questionBox.value = "What are your hours?";
+    // Call askUs function
+    askUs();
+});
+
+// Event listener for the location quick action button
+locationQuick.addEventListener("click", function () {
+    // Change input value to question
+    questionBox.value = "Where are you located?";
+    // Call askUs function
+    askUs();
+});
+
+// Event listener for appointment quick action button
+appointmentQuick.addEventListener("click", function () {
+    // Change input value to question
+    questionBox.value = "How do I book a appointment?";
+    // Call askUs function
+    askUs();
+});
+
+questionBox.addEventListener("keydown", function(event) {
+    console.log(event.key);
+    // Only call askUs function when it's Enter
+    if (event.key === "Enter") {
+        askUs();
+    }
+})
