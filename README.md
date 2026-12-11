@@ -13,7 +13,7 @@ A one page website for a beauty studio in Denver, Colorado with an AI helper tha
 1. The user asks a question and click **Ask Us**.
 2. `script.js` sends the question and system prompt to the **proxy-key** server on Render.
 3. *proxy-key* adds my Gemini key and ask Gemini.
-4. The answer comes back and shows up in the message bubble.
+4. The answer comes back and shows up in the messages.
 
 > My API key is not in my repo. It lives only on Render
 

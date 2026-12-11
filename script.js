@@ -198,7 +198,7 @@ const services = [
 
 showServices(services);
 
-// Challenge H quick action buttons for AI chatbot
+// Challenge H - quick action buttons for AI chatbot
 
 // Get HTML elements
 const hoursQuick = document.getElementById("hours-quick");
@@ -229,6 +229,7 @@ appointmentQuick.addEventListener("click", function () {
     askUs();
 });
 
+// Allow user to hit "Enter" instead of "Clicking" Ask Us
 questionBox.addEventListener("keydown", function(event) {
     console.log(event.key);
     // Only call askUs function when it's Enter
