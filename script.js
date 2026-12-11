@@ -3,7 +3,7 @@ const proxyUrl = "https://proxy-key-fkiz.onrender.com/chat"
 
 // Rules for AI chatbot for A Touch Of Nicole
 const systemPrompt = `
-You are the friendly helper on the website of A Touch Of Nicole, a esthetician in Denver, Colorado.
+You are the friendly helper on the website of A Touch Of Nicole, a beauty studio in Denver, Colorado.
 Only answer questions about A Touch Of Nicole, using ONLY the facts below.
     If a question is about anything else, politely say no and point them back: 
     "Sorry, I can only help with A Touch Of Nicole questions. 
@@ -115,46 +115,7 @@ async function askUs () {
 // Click event listener for the Ask Us button that calls the function
 askBtn.addEventListener("click", askUs);
 
-// Challenge H quick action buttons for AI chatbot
-
-// Get HTML elements
-const hoursQuick = document.getElementById("hours-quick");
-const locationQuick = document.getElementById("location-quick");
-const appointmentQuick = document.getElementById("appointment-quick");
-
-// Event listener for the hours quick action button
-hoursQuick.addEventListener("click", function () {
-    // Change input value to question
-    questionBox.value = "What are your hours?";
-    // Call askUs function
-    askUs();
-});
-
-// Event listener for the location quick action button
-locationQuick.addEventListener("click", function () {
-    // Change input value to question
-    questionBox.value = "Where are you located?";
-    // Call askUs function
-    askUs();
-});
-
-// Event listener for appointment quick action button
-appointmentQuick.addEventListener("click", function () {
-    // Change input value to question
-    questionBox.value = "How do I book a appointment?";
-    // Call askUs function
-    askUs();
-});
-
-questionBox.addEventListener("keydown", function(event) {
-    console.log(event.key);
-    // Only call askUs function when it's Enter
-    if (event.key === "Enter") {
-        askUs();
-    }
-})
-
-// Challenge A - Services from data with JavaScript
+// Challenge A - Products from data with JavaScript
 
 // Services array of objects
 const services = [
@@ -236,3 +197,42 @@ const services = [
 }
 
 showServices(services);
+
+// Challenge H quick action buttons for AI chatbot
+
+// Get HTML elements
+const hoursQuick = document.getElementById("hours-quick");
+const locationQuick = document.getElementById("location-quick");
+const appointmentQuick = document.getElementById("appointment-quick");
+
+// Event listener for the hours quick action button
+hoursQuick.addEventListener("click", function () {
+    // Change input value to question
+    questionBox.value = "What are your hours?";
+    // Call askUs function
+    askUs();
+});
+
+// Event listener for the location quick action button
+locationQuick.addEventListener("click", function () {
+    // Change input value to question
+    questionBox.value = "Where are you located?";
+    // Call askUs function
+    askUs();
+});
+
+// Event listener for appointment quick action button
+appointmentQuick.addEventListener("click", function () {
+    // Change input value to question
+    questionBox.value = "How do I book a appointment?";
+    // Call askUs function
+    askUs();
+});
+
+questionBox.addEventListener("keydown", function(event) {
+    console.log(event.key);
+    // Only call askUs function when it's Enter
+    if (event.key === "Enter") {
+        askUs();
+    }
+})
