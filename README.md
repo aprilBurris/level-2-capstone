@@ -10,10 +10,10 @@ A one page website for a beauty studio in Denver, Colorado with an AI helper tha
 
 ## How the chatbot works
 
-1. The user asks a question and click **Ask Us**.
-2. `script.js` sends the question and system prompt to the **proxy-key** server on Render.
+1. The user asks a question and click **Ask Us**. Which triggers the `askUs` function in my `script.js`.
+2. `script.js` sends a *fetch* with the question and system prompt to the **proxy-key** server on **Render**.
 3. *proxy-key* adds my Gemini key and ask Gemini.
-4. The answer comes back and shows up in the messages.
+4. The answer is received then sent back and shows up in the messages.
 
 > My API key is not in my repo. It lives only on Render
 
