@@ -198,6 +198,7 @@ const services = [
 
 showServices(services);
 
+
 // Challenge H - quick action buttons for AI chatbot
 
 // Get HTML elements
