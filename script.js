@@ -153,3 +153,86 @@ questionBox.addEventListener("keydown", function(event) {
         askUs();
     }
 })
+
+// Challenge A - Services from data with JavaScript
+
+// Services array of objects
+const services = [
+    {
+        name: "Soft Glam",
+        image: "images/glam22.jpg",
+        description: "Soft eyes with little to no contour, no highlight and no blush.",
+        price: "$50",
+    },
+    {
+        name: "Full Glam",
+        image: "images/full1.jpg",
+        description: "Any color or shimmer eyeshadow with highlight, contour and blush.",
+        price: "$60",
+    },
+    {
+        name: "Dramatic Glam",
+        image: "images/dramatic22.jpg",
+        description: "Bold, multi-color, smokey eye, cut crease with or without glitter or rhinestones, all the creativity you like.",
+        price: "$80",
+    },
+    {
+        name: "Basic Facial",
+        image: "images/facial11.jpg",
+        description: "15 min consultation with a 30 min deep cleansing facial that includes cleansing, steam, exfoliation, facial massage, mask, serum, moisturizer, and sunscreen.",
+        price: "$60",
+    },
+    {
+        name: "Back Facial",
+        image: "images/facial33.jpg",
+        description: "10 min. consultation with a 35 min. deep cleansing facial that includes cleansing, steam, exfoliation, light massage, treatment mask, serum, moisturizer, and sunscreen.",
+        price: "$60",
+    },
+    {
+        name: "Classes",
+        image: "images/class11.jpg",
+        description: "We have 1 on 1, Bring a friend and group classes. For more information on these classes please",
+        price: "Contact Us.",
+    },
+];
+
+// Get services grid from HTML
+  const servicesGrid = document.getElementById("services-grid");
+
+// Loop thru services list and create a card for each service with information
+  function showServices(list) {
+    list.forEach(function (service) {
+
+        const card = document.createElement("article");
+        card.className = 
+        "bg-[#B76E79] rounded-xl shadow-md border border-yellow-300 border-3 p-4";
+
+        const picture = document.createElement("img");
+        picture.src = service.image;
+        picture.alt = service.name;
+        picture.className = "w-full h-90 rounded-lg object-cover border border-black border-3";
+        
+        const title = document.createElement("h3");
+        title.textContent = service.name;
+        title.className = "text-yellow-300 text-4xl mt-4 text-center font-['Papyrus',fantasy]";
+        
+        const description = document.createElement("p");
+        description.textContent = service.description;
+        description.className = "text-black text-lg text-center mt-4";
+        
+        const price = document.createElement("p");
+        price.textContent = service.price;
+        price.className = "text-yellow-300 text-3xl text-center font-['Papyrus',fantasy] mt-3";
+
+        // Add each item to the card
+        card.appendChild(picture);
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(price);
+
+        // Add card to service grid
+        servicesGrid.appendChild(card);
+    });
+}
+
+showServices(services);
