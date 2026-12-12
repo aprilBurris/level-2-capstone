@@ -13,7 +13,10 @@ A one page website for a beauty studio in Denver, Colorado with an AI helper tha
 1. The user asks a question and click **Ask Us**. Which triggers the `askUs` function in my `script.js`.
 2. `script.js` sends a *fetch* with the question and system prompt to the **proxy-key** server on **Render**.
 3. *proxy-key* adds my Gemini key and ask Gemini.
-4. The answer is received then sent back and shows up in the messages.
+4. **Gemini** receives the authenticated request and processes it.
+5. It returns the raw response **(JASON)** back to the proxy-key on Render.
+6. It then sends it back (clean and formatted) as the response to the *fetch* call.
+7. The answer is then displayed in the message bubble.
 
 > My API key is not in my repo. It lives only on Render
 
